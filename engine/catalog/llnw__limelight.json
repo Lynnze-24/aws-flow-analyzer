@@ -1,0 +1,1 @@
+{"provider":"llnw/limelight","version":"1.0.3","label":"Limelight","types":{"delivery":0,"edgefunction":1,"edgefunction_alias":1},"data":{"ip_ranges":2},"services":[{"name":"~other","label":"","category":"other"},{"name":"~compute","label":"","category":"compute"},{"name":"~network","label":"","category":"network"}],"prefix":"limelight"}

@@ -1,0 +1,1 @@
+{"provider":"hashicorp/tls","version":"4.4.2","label":"TLS","types":{"cert_request":0,"locally_signed_cert":0,"private_key":0,"self_signed_cert":0},"data":{"certificate":0,"public_key":0},"services":[{"name":"~security","label":"","category":"security"}],"prefix":"tls"}

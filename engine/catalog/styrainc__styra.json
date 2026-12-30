@@ -1,0 +1,1 @@
+{"provider":"StyraInc/styra","version":"0.2.3","label":"Styra","types":{"library":0,"policy":1,"secret":1,"stack":0,"system":0},"data":{"library":0,"policy":1,"secret":1,"stack":0,"system":0},"services":[{"name":"~other","label":"","category":"other"},{"name":"~security","label":"","category":"security"}],"prefix":"styra"}

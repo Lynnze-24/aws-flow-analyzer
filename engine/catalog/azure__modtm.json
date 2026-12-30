@@ -1,0 +1,1 @@
+{"provider":"Azure/modtm","version":"0.4.0","label":"Modtm","types":{"telemetry":0},"data":{"module_source":1},"services":[{"name":"~other","label":"","category":"other"},{"name":"~developer","label":"","category":"developer"}],"prefix":"modtm"}

@@ -1,0 +1,1 @@
+{"provider":"hashicorp/time","version":"0.14.2","label":"Time","types":{"offset":0,"rotating":0,"sleep":0,"static":0},"data":{},"services":[{"name":"~other","label":"","category":"other"}],"prefix":"time"}

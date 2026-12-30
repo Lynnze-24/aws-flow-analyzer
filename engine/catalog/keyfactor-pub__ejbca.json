@@ -1,0 +1,1 @@
+{"provider":"keyfactor-pub/ejbca","version":"1.1.0","label":"Ejbca","types":{"certificate":0},"data":{"authorized_end_entity_profiles":1,"ca_pem":2,"end_entity_profile":2},"services":[{"name":"~security","label":"","category":"security"},{"name":"~identity","label":"","category":"identity"},{"name":"~other","label":"","category":"other"}],"prefix":"ejbca"}

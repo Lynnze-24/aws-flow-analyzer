@@ -1,0 +1,1 @@
+{"provider":"PureStorage-OpenConnect/cbs","version":"0.11.2","label":"Cbs","types":{"array_aws":0,"array_azure":0},"data":{"azure_plans":0},"services":[{"name":"~other","label":"","category":"other"}],"prefix":"cbs"}

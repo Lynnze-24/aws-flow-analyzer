@@ -1,0 +1,1 @@
+{"provider":"CiscoDevNet/nso","version":"0.2.1","label":"Nso","types":{"device":0,"device_config":0,"device_group":0,"restconf":1},"data":{"device":0,"device_config":0,"device_group":0,"restconf":1},"services":[{"name":"Device","label":"Device","category":"other"},{"name":"General","label":"General","category":"other"}],"prefix":"nso"}

@@ -1,0 +1,1 @@
+{"provider":"akamai/akamai","version":"12.1.0","label":"Akamai","types":{"resources":0},"data":{"data_sources":0},"services":[{"name":"~developer","label":"","category":"developer"}],"prefix":"akamai"}

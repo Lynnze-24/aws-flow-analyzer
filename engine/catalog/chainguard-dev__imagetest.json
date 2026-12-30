@@ -1,0 +1,1 @@
+{"provider":"chainguard-dev/imagetest","version":"0.13.4","label":"Imagetest","types":{"test_docker_run":0,"tests":1,"tests_lambda":2},"data":{},"services":[{"name":"~containers","label":"","category":"containers"},{"name":"~other","label":"","category":"other"},{"name":"~compute","label":"","category":"compute"}],"prefix":"imagetest"}

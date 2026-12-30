@@ -1,0 +1,1 @@
+{"provider":"chainguard-dev/oci","version":"0.5.1","label":"Oracle Cloud","types":{"append":0,"artifact":1,"tag":0,"tags":0},"data":{"exec_test":0,"ref":0,"structure_test":0},"services":[{"name":"~other","label":"","category":"other"},{"name":"~containers","label":"","category":"containers"}],"prefix":"oci"}

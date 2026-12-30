@@ -1,0 +1,1 @@
+{"provider":"oktadeveloper/oktaasa","version":"1.0.1","label":"Oktaasa","types":{"assign_group":0,"create_group":0,"enrollment_token":1,"project":0},"data":{},"services":[{"name":"~identity","label":"","category":"identity"},{"name":"~security","label":"","category":"security"}],"prefix":"oktaasa"}

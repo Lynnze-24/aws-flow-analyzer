@@ -1,0 +1,1 @@
+{"provider":"jfrog/myjfrog","version":"1.0.2","label":"Myjfrog","types":{"custom_domain_name":0,"ip_allowlist":0},"data":{},"services":[{"name":"~network","label":"","category":"network"}],"prefix":"myjfrog"}

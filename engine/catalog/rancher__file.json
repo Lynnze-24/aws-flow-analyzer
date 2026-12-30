@@ -1,0 +1,1 @@
+{"provider":"rancher/file","version":"2.4.16","label":"File","types":{"local":0,"local_directory":0,"local_snapshot":1},"data":{"local":0,"local_directory":0,"local_snapshot":1},"services":[{"name":"~other","label":"","category":"other"},{"name":"~storage","label":"","category":"storage"}],"prefix":"file"}

@@ -1,0 +1,1 @@
+{"provider":"abbeylabs/abbey","version":"0.2.9","label":"Abbey","types":{"demo":0,"grant_kit":0,"identity":1},"data":{},"services":[{"name":"~other","label":"","category":"other"},{"name":"~identity","label":"","category":"identity"}],"prefix":"abbey"}

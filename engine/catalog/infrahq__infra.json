@@ -1,0 +1,1 @@
+{"provider":"infrahq/infra","version":"0.3.0","label":"Infra","types":{"access_key":0,"grant":1,"group":0,"group_membership":0,"identity_provider":0,"user":0},"data":{"destinations":1,"groups":0,"users":0},"services":[{"name":"~identity","label":"","category":"identity"},{"name":"~other","label":"","category":"other"}],"prefix":"infra"}

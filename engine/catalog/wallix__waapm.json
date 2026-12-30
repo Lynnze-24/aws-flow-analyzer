@@ -1,0 +1,1 @@
+{"provider":"wallix/waapm","version":"2.0.4","label":"Waapm","types":{},"data":{"account":0},"services":[{"name":"~identity","label":"","category":"identity"}],"prefix":"waapm"}

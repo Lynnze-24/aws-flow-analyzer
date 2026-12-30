@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.svg -diff
+engine/catalog/** linguist-generated
+catalog/raw/** linguist-generated

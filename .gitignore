@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.terraform/
+.build/
+*.tfplan
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+NOTES.local.md
+.env
+*.log
+catalog/raw/

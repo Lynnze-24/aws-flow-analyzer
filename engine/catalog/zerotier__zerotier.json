@@ -1,0 +1,1 @@
+{"provider":"zerotier/zerotier","version":"1.6.0","label":"Zerotier","types":{"identity":0,"member":0,"network":1,"token":2},"data":{"members":0,"network":1},"services":[{"name":"~identity","label":"","category":"identity"},{"name":"~network","label":"","category":"network"},{"name":"~security","label":"","category":"security"}],"prefix":"zerotier"}

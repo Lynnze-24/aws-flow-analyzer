@@ -1,0 +1,1 @@
+{"provider":"chainguard-dev/apko","version":"1.2.36","label":"Apko","types":{"build":0,"build_raw":0},"data":{"config":1,"tags":1},"services":[{"name":"~developer","label":"","category":"developer"},{"name":"~other","label":"","category":"other"}],"prefix":"apko"}

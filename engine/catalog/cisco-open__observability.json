@@ -1,0 +1,1 @@
+{"provider":"cisco-open/observability","version":"0.0.2","label":"Observability","types":{"object":0},"data":{"type":1},"services":[{"name":"~storage","label":"","category":"storage"},{"name":"~other","label":"","category":"other"}],"prefix":"observability"}

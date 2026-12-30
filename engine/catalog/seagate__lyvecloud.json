@@ -1,0 +1,1 @@
+{"provider":"Seagate/lyvecloud","version":"0.2.2","label":"Lyvecloud","types":{"permission":0,"s3_bucket":1,"s3_bucket_object_lock_configuration":1,"s3_object":1,"s3_object_copy":1,"service_account":0},"data":{"s3_bucket":1,"s3_object":1},"services":[{"name":"Account","label":"Account","category":"identity"},{"name":"S3","label":"S3","category":"storage"}],"prefix":"lyvecloud"}

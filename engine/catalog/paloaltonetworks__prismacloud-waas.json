@@ -1,0 +1,1 @@
+{"provider":"PaloAltoNetworks/prismacloud-waas","version":"1.0.4","label":"Prismacloud waas","types":{"waas_application_spec":0,"waas_collection":0,"waas_rule":0},"data":{},"services":[{"name":"~other","label":"","category":"other"}],"prefix":"prismacloud"}

@@ -1,0 +1,1 @@
+{"provider":"aruba/aoscx","version":"0.0.2-pre","label":"Aoscx","types":{"full_config":0,"interface":1,"l2_interface":1,"l3_interface":1,"vlan":1,"vlan_interface":1},"data":{},"services":[{"name":"~other","label":"","category":"other"},{"name":"~network","label":"","category":"network"}],"prefix":"aoscx"}

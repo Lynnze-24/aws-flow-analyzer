@@ -1,0 +1,1 @@
+{"provider":"hashicorp/tfmigrate","version":"1.2.0","label":"Tfmigrate","types":{"git_commit_push":0,"git_pr":0,"git_reset":0,"state_migration":1,"terraform_init":1,"terraform_plan":1,"update_backend":1},"data":{},"services":[{"name":"~developer","label":"","category":"developer"},{"name":"~other","label":"","category":"other"}],"prefix":"tfmigrate"}

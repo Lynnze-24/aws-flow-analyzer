@@ -1,0 +1,1 @@
+{"provider":"vmware/vra7","version":"3.0.15","label":"Vra7","types":{"deployment":0},"data":{"deployment":0},"services":[{"name":"~containers","label":"","category":"containers"}],"prefix":"vra7"}

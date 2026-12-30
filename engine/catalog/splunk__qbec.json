@@ -1,0 +1,1 @@
+{"provider":"splunk/qbec","version":"0.0.1","label":"Qbec","types":{},"data":{"jsonnet_eval":0},"services":[{"name":"~other","label":"","category":"other"}],"prefix":"qbec"}

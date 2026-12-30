@@ -1,0 +1,1 @@
+{"provider":"hashicorp/helm","version":"3.3.0","label":"Helm","types":{"release":0},"data":{"template":0},"services":[{"name":"~developer","label":"","category":"developer"}],"prefix":"helm"}

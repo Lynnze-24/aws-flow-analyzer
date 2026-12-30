@@ -1,0 +1,1 @@
+{"provider":"kentik/kentik-cloudexport","version":"0.4.1","label":"Kentik cloudexport","types":{"cloudexport_item":0},"data":{"cloudexport_item":0,"cloudexport_list":0},"services":[{"name":"~other","label":"","category":"other"}],"prefix":"kentik"}

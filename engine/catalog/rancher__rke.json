@@ -1,0 +1,1 @@
+{"provider":"rancher/rke","version":"1.7.5","label":"Rke","types":{"cluster":0},"data":{},"services":[{"name":"~containers","label":"","category":"containers"}],"prefix":"rke"}

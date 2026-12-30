@@ -1,0 +1,1 @@
+{"provider":"hashicorp/local","version":"2.9.1","label":"Local","types":{"file":0,"sensitive_file":0},"data":{"command":1,"file":0,"sensitive_file":0},"services":[{"name":"~storage","label":"","category":"storage"},{"name":"~other","label":"","category":"other"}],"prefix":"local"}

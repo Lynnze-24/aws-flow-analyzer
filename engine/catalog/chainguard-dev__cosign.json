@@ -1,0 +1,1 @@
+{"provider":"chainguard-dev/cosign","version":"0.5.30","label":"Cosign","types":{"attest":0,"copy":0,"sign":0},"data":{"verify":0},"services":[{"name":"~other","label":"","category":"other"}],"prefix":"cosign"}

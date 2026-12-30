@@ -1,0 +1,1 @@
+{"provider":"itglobalcom/serverspace","version":"0.3.2","label":"Serverspace","types":{"isolated_network":0,"server":1,"ssh":2},"data":{},"services":[{"name":"~network","label":"","category":"network"},{"name":"~compute","label":"","category":"compute"},{"name":"~other","label":"","category":"other"}],"prefix":"serverspace"}

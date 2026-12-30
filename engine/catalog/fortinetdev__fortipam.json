@@ -1,0 +1,1 @@
+{"provider":"fortinetdev/fortipam","version":"1.0.0","label":"Fortipam","types":{"resource_folder":0,"resource_secret":1},"data":{"secret":1},"services":[{"name":"~developer","label":"","category":"developer"},{"name":"~security","label":"","category":"security"}],"prefix":"fortipam"}

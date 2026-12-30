@@ -1,0 +1,1 @@
+{"provider":"fortinetdev/fortitokencloud","version":"1.0.0","label":"Fortitokencloud","types":{"application":0,"domain":1,"usersource":2},"data":{"applications":0,"realm":0},"services":[{"name":"~other","label":"","category":"other"},{"name":"~network","label":"","category":"network"},{"name":"~identity","label":"","category":"identity"}],"prefix":"fortitokencloud"}

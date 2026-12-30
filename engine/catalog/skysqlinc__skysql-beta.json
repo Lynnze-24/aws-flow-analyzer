@@ -1,0 +1,1 @@
+{"provider":"skysqlinc/skysql-beta","version":"3.5.7","label":"Skysql beta","types":{"skysql_allow_list":0,"skysql_autonomous":0,"skysql_config":0,"skysql_service":0},"data":{"skysql_availability_zones":0,"skysql_credentials":0,"skysql_projects":0,"skysql_service":0,"skysql_versions":0},"services":[{"name":"~database","label":"","category":"database"}],"prefix":"skysql"}

@@ -1,0 +1,1 @@
+{"provider":"PaloAltoNetworks/prismasdwan","version":"0.1.0","label":"Prismasdwan","types":{"site":0},"data":{"site":0},"services":[{"name":"~compute","label":"","category":"compute"}],"prefix":"prismasdwan"}

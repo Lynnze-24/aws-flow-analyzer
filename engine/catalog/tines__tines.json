@@ -1,0 +1,1 @@
+{"provider":"tines/tines","version":"0.3.0","label":"Tines","types":{"resource":0,"story":1},"data":{},"services":[{"name":"~developer","label":"","category":"developer"},{"name":"~other","label":"","category":"other"}],"prefix":"tines"}

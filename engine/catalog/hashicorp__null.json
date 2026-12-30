@@ -1,0 +1,1 @@
+{"provider":"hashicorp/null","version":"3.3.2","label":"Null","types":{"resource":0},"data":{"data_source":0},"services":[{"name":"~developer","label":"","category":"developer"}],"prefix":"null"}

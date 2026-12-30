@@ -1,0 +1,1 @@
+{"provider":"splunk/artifacts","version":"1.1.0","label":"Artifacts","types":{"upload":0},"data":{},"services":[{"name":"~other","label":"","category":"other"}],"prefix":"artifacts"}

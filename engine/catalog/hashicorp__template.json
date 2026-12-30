@@ -1,0 +1,1 @@
+{"provider":"hashicorp/template","version":"2.2.0","label":"Template","types":{"dir":0},"data":{"cloudinit_config":0,"file":1},"services":[{"name":"~other","label":"","category":"other"},{"name":"~storage","label":"","category":"storage"}],"prefix":"template"}

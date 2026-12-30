@@ -1,0 +1,1 @@
+{"provider":"IBM/ode","version":"1.0.1","label":"IBM ODE","types":{"instance":0,"target":1},"data":{"image":2},"services":[{"name":"~compute","label":"","category":"compute"},{"name":"~other","label":"","category":"other"},{"name":"~storage","label":"","category":"storage"}],"prefix":"ode"}

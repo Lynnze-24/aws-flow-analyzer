@@ -1,0 +1,1 @@
+{"provider":"hashicorp/external","version":"2.4.2","label":"External","types":{},"data":{"external":0},"services":[{"name":"~other","label":"","category":"other"}],"prefix":"external"}

@@ -1,0 +1,1 @@
+{"provider":"hashicorp/cloudinit","version":"2.4.1","label":"Cloudinit","types":{"config":0},"data":{"config":0},"services":[{"name":"~other","label":"","category":"other"}],"prefix":"cloudinit"}

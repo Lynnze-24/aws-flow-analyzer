@@ -1,0 +1,1 @@
+{"provider":"splunk/victorops","version":"0.1.4","label":"Victorops","types":{"contact":0,"escalation_policy":1,"routing_key":1,"team":2,"team_membership":2,"user":2},"data":{},"services":[{"name":"~other","label":"","category":"other"},{"name":"~security","label":"","category":"security"},{"name":"~identity","label":"","category":"identity"}],"prefix":"victorops"}

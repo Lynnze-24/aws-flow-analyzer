@@ -1,0 +1,1 @@
+{"provider":"aztfmod/azurecaf","version":"2.0.0","label":"Azurecaf","types":{"name":0},"data":{"environment_variable":1,"name":0},"services":[{"name":"~other","label":"","category":"other"},{"name":"~developer","label":"","category":"developer"}],"prefix":"azurecaf"}

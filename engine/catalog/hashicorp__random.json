@@ -1,0 +1,1 @@
+{"provider":"hashicorp/random","version":"3.9.1","label":"Random","types":{"bytes":0,"id":0,"integer":0,"password":1,"pet":0,"shuffle":0,"string":0,"uuid":0,"uuid4":0,"uuid7":0},"data":{},"services":[{"name":"~other","label":"","category":"other"},{"name":"~security","label":"","category":"security"}],"prefix":"random"}

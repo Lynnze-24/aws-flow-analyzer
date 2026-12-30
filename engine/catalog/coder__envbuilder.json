@@ -1,0 +1,1 @@
+{"provider":"coder/envbuilder","version":"1.0.0","label":"Envbuilder","types":{"cached_image":0},"data":{},"services":[{"name":"~database","label":"","category":"database"}],"prefix":"envbuilder"}

@@ -1,0 +1,1 @@
+{"provider":"hashicorp/http","version":"3.6.3","label":"Http","types":{},"data":{"http":0},"services":[{"name":"~other","label":"","category":"other"}],"prefix":"http"}

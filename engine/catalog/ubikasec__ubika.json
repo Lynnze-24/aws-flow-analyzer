@@ -1,0 +1,1 @@
+{"provider":"ubikasec/ubika","version":"0.0.1","label":"Ubika","types":{"asset":0,"error_document":0,"exception_profile":0,"ip_blacklist":1,"openapi":0,"tls_configuration":0,"tls_material":0},"data":{},"services":[{"name":"~other","label":"","category":"other"},{"name":"~network","label":"","category":"network"}],"prefix":"ubika"}

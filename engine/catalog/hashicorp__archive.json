@@ -1,0 +1,1 @@
+{"provider":"hashicorp/archive","version":"2.8.1","label":"Archive","types":{"file":0},"data":{"file":0},"services":[{"name":"~storage","label":"","category":"storage"}],"prefix":"archive"}

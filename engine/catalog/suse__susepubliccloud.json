@@ -1,0 +1,1 @@
+{"provider":"SUSE/susepubliccloud","version":"0.6.1","label":"Susepubliccloud","types":{},"data":{"image_ids":0},"services":[{"name":"~storage","label":"","category":"storage"}],"prefix":"susepubliccloud"}

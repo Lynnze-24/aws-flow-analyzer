@@ -1,0 +1,1 @@
+{"provider":"kentik/kentik-synthetics","version":"0.2.1","label":"Kentik synthetics","types":{"synthetics_test":0},"data":{"synthetics_agent":0,"synthetics_agents":0,"synthetics_test":0,"synthetics_tests":0},"services":[{"name":"~monitoring","label":"","category":"monitoring"}],"prefix":"kentik"}

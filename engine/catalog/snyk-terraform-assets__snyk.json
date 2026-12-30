@@ -1,0 +1,1 @@
+{"provider":"snyk-terraform-assets/snyk","version":"0.0.5","label":"Snyk","types":{"environment":0,"organization":1},"data":{},"services":[{"name":"~developer","label":"","category":"developer"},{"name":"~identity","label":"","category":"identity"}],"prefix":"snyk"}

@@ -1,0 +1,1 @@
+{"provider":"UpCloudLtd/objsto","version":"0.5.0","label":"Objsto","types":{"bucket":0,"bucket_cors_configuration":0,"bucket_lifecycle_configuration":0,"bucket_policy":1,"bucket_versioning":0,"object":0},"data":{},"services":[{"name":"~storage","label":"","category":"storage"},{"name":"~security","label":"","category":"security"}],"prefix":"objsto"}
