@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { SourceFile } from '../../../engine/src/index.ts';
 import { ChartView } from '../chart/ChartView.tsx';
+import { NameForm, Sure } from '../lib/ask.tsx';
 import { useChart } from '../lib/draw.ts';
 import { CodeEditor } from './CodeEditor.tsx';
 
@@ -14,26 +15,23 @@ export function Workbench({ files, onChange }: { files: SourceFile[]; onChange: 
   const problems = useMemo(() => [...new Map((chart?.flows ?? []).flatMap((f) => f.problems).map((p) => [`${p.file}:${p.line}:${p.message}`, p])).values()], [chart]);
   const here = useMemo(() => problems.filter((p) => p.file === file?.path), [problems, file?.path]);
 
-  const askName = (question: string, old = '') => {
-    const name = prompt(question, old)?.trim().replace(/^\/+/, '');
-    if (!name || name === old) return undefined;
-    const full = /\.\w+$/.test(name) ? name : `${name}.tf`;
-    if (!NAME.test(full)) return void alert('Use a name that ends in .tf, such as network.tf or modules/api/main.tf.');
-    if (files.some((f) => f.path === full)) return void alert(`${full} exists already.`);
-    return full;
+  const [asking, setAsking] = useState<'add' | 'rename' | 'remove'>();
+  const fullName = (name: string) => (/\.\w+$/.test(name) ? name : `${name}.tf`).replace(/^\/+/, '');
+  const check = (name: string) => {
+    const full = fullName(name);
+    if (!NAME.test(full)) return 'Use a name that ends in .tf, such as network.tf or modules/api/main.tf.';
+    if (files.some((f) => f.path === full && (asking === 'add' || f !== file))) return `${full} exists already.`;
   };
-  const add = () => {
-    const path = askName('Name of the new file');
-    if (path) onChange([...files, { path, text: '' }]), setOpen(path);
-  };
-  const rename = () => {
-    const path = file && askName('New name', file.path);
-    if (path) onChange(files.map((f) => (f === file ? { ...f, path } : f))), setOpen(path);
+  const named = (name: string) => {
+    const path = fullName(name);
+    onChange(asking === 'add' ? [...files, { path, text: '' }] : files.map((f) => (f === file ? { ...f, path } : f)));
+    setOpen(path);
+    setAsking(undefined);
   };
   const remove = () => {
-    if (!file || (file.text.trim() && !confirm(`Delete ${file.path}?`))) return;
     const left = files.filter((f) => f !== file);
     onChange(left.length ? left : [{ path: 'main.tf', text: '' }]);
+    setAsking(undefined);
   };
 
   return (
@@ -41,23 +39,25 @@ export function Workbench({ files, onChange }: { files: SourceFile[]; onChange: 
       <section className="workbench-code" aria-label="Terraform code">
         <div className="files">
           {files.map((f) => (
-            <button key={f.path} type="button" aria-pressed={f === file} onClick={() => setOpen(f.path)} onDoubleClick={rename}>
+            <button key={f.path} type="button" aria-pressed={f === file} onClick={() => (setOpen(f.path), setAsking(undefined))} onDoubleClick={() => setAsking('rename')}>
               {f.path}
               {problems.some((p) => p.file === f.path) && <i className="has-problem" title="Has a mistake" />}
             </button>
           ))}
-          <button type="button" className="add" onClick={add} title="New file" aria-label="New file">
+          <button type="button" className="add" onClick={() => setAsking('add')} title="New file" aria-label="New file">
             +
           </button>
           <span className="files-end">
-            <button type="button" onClick={rename}>
+            <button type="button" onClick={() => setAsking('rename')}>
               Rename
             </button>
-            <button type="button" onClick={remove}>
+            <button type="button" onClick={() => (file?.text.trim() ? setAsking('remove') : remove())}>
               Delete
             </button>
           </span>
         </div>
+        {asking && file && asking !== 'remove' && <NameForm key={asking} label="Name of the file" value={asking === 'rename' ? file.path : ''} button={asking === 'add' ? 'Add' : 'Rename'} check={check} onDone={named} onCancel={() => setAsking(undefined)} />}
+        {asking === 'remove' && file && <Sure question={`Delete ${file.path}?`} onYes={remove} onNo={() => setAsking(undefined)} />}
         {file && <CodeEditor file={file.path} text={file.text} problems={here} onChange={(text) => onChange(files.map((f) => (f.path === file.path ? { ...f, text } : f)))} />}
         {problems.length > 0 && (
           <ul className="problems" aria-label="Mistakes in the code">

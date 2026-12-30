@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import { LIMITS, type Project } from '../../../shared/api.ts';
 import { ago, api, useAnswer } from '../lib/api.ts';
+import { NameForm, Sure } from '../lib/ask.tsx';
 import { go, link } from '../lib/router.ts';
 
 export function Projects() {
   const { value, error, reload } = useAnswer(api.projects, 'projects');
   const [problem, setProblem] = useState<string>();
-  const change = (work: Promise<unknown>) => work.then(() => (setProblem(undefined), reload()), (e: Error) => setProblem(e.message));
-  const rename = (p: Project) => {
-    const name = prompt('New name', p.name)?.trim();
-    if (name && name !== p.name) void change(api.save(p.id, { name }));
-  };
-  const remove = (p: Project) => {
-    if (confirm(p.kind === 'github' ? `Delete ${p.name} and its charts? The repository on GitHub is not changed.` : `Delete ${p.name} and its code?`)) void change(api.remove(p.id));
+  const [asking, setAsking] = useState<{ id: string; what: 'name' | 'delete' }>();
+  const change = (work: Promise<unknown>) => (setAsking(undefined), work).then(() => (setProblem(undefined), reload()), (e: Error) => setProblem(e.message));
+  const row = (p: Project) => {
+    const cancel = () => setAsking(undefined);
+    if (asking?.id !== p.id) return undefined;
+    if (asking.what === 'name') return <NameForm label="Name of the project" value={p.name} onDone={(name) => void change(api.save(p.id, { name }))} onCancel={cancel} />;
+    return <Sure question={p.kind === 'github' ? `Delete ${p.name} and its charts? The repository on GitHub is not changed.` : `Delete ${p.name} and its code?`} onYes={() => void change(api.remove(p.id))} onNo={cancel} />;
   };
   return (
     <main className="narrow">
@@ -32,21 +33,25 @@ export function Projects() {
       <ul className="list">
         {value?.projects.map((p) => (
           <li key={p.id}>
-            <a {...link(`/p/${p.id}`)}>
-              <b>{p.name}</b>
-              <span>
-                {p.kind === 'github' ? p.repo?.name : 'Written in the editor'} · {p.latest?.commit ? `${p.latest.commit.message} · ` : ''}
-                {ago(p.latest?.at ?? p.updated)}
-                {p.latest?.services !== undefined && ` · ${p.latest.services} services`}
-              </span>
-              {p.disconnected && <em className="bad">{p.disconnected}</em>}
-            </a>
-            <button type="button" className="quiet" onClick={() => rename(p)}>
-              Rename
-            </button>
-            <button type="button" className="quiet" onClick={() => remove(p)}>
-              Delete
-            </button>
+            {row(p) ?? (
+              <>
+                <a {...link(`/p/${p.id}`)}>
+                  <b>{p.name}</b>
+                  <span>
+                    {p.kind === 'github' ? p.repo?.name : 'Written in the editor'} · {p.latest?.commit ? `${p.latest.commit.message} · ` : ''}
+                    {ago(p.latest?.at ?? p.updated)}
+                    {p.latest?.services !== undefined && ` · ${p.latest.services} services`}
+                  </span>
+                  {p.disconnected && <em className="bad">{p.disconnected}</em>}
+                </a>
+                <button type="button" className="quiet" onClick={() => setAsking({ id: p.id, what: 'name' })}>
+                  Rename
+                </button>
+                <button type="button" className="quiet" onClick={() => setAsking({ id: p.id, what: 'delete' })}>
+                  Delete
+                </button>
+              </>
+            )}
           </li>
         ))}
       </ul>

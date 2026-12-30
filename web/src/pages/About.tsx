@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from '../lib/api.ts';
+import { Sure } from '../lib/ask.tsx';
 import { useMe } from '../lib/me.tsx';
 import { go } from '../lib/router.ts';
 
@@ -8,6 +9,7 @@ const WAYS = { password: 'Email and password', google: 'Google', github: 'GitHub
 export function Account() {
   const { user, reload } = useMe();
   const [error, setError] = useState<string>();
+  const [asking, setAsking] = useState(false);
   const leave = (work: Promise<unknown>) => work.then(() => (go('/'), reload()), (e: Error) => setError(e.message));
   if (!user) return null;
   return (
@@ -20,10 +22,13 @@ export function Account() {
         <button type="button" className="button second" onClick={() => leave(api.signOut())}>
           Sign out
         </button>
-        <button type="button" className="quiet" onClick={() => confirm('Delete your account, your projects and all their charts? This can not be undone.') && leave(api.deleteAccount())}>
-          Delete account
-        </button>
+        {!asking && (
+          <button type="button" className="quiet" onClick={() => setAsking(true)}>
+            Delete account
+          </button>
+        )}
       </p>
+      {asking && <Sure question="Delete your account, your projects and all their charts? This can not be undone." onYes={() => void leave(api.deleteAccount())} onNo={() => setAsking(false)} />}
     </main>
   );
 }

@@ -36,5 +36,6 @@ export default defineConfig({
   plugins: [react(), providerLists(), contentRules],
   worker: { format: 'es' },
   build: { outDir: fileURLToPath(new URL('../dist/web', import.meta.url)), emptyOutDir: true, target: 'es2023', chunkSizeWarningLimit: 900 },
+  preview: { port: 5182, strictPort: true },
   server: { port: 5180, proxy: { '/api': 'http://127.0.0.1:5181', '/auth': 'http://127.0.0.1:5181', '/webhooks': 'http://127.0.0.1:5181' } },
 });

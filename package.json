@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite web",
     "build": "node build.mjs",
+    "preview": "vite preview web",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test test/*.test.ts",
     "local": "node --import tsx scripts/local.ts",

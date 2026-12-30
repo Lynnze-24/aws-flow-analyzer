@@ -4,8 +4,8 @@ import type { SourceFile } from '../../../engine/src/index.ts';
 export const EXAMPLE: SourceFile[] = [
   {
     path: 'main.tf',
-    text: `# Orders come in over an API, wait in a queue, and a function saves them.
-# Change anything: the chart follows.
+    text: `# Orders come in over an API and wait in a queue.
+# A function saves them. Change anything: the chart follows.
 
 resource "aws_apigatewayv2_api" "shop" {
   name          = "shop"

@@ -4,6 +4,7 @@ import type { ProjectPage } from '../../../shared/api.ts';
 import { EXAMPLE } from '../code/example.ts';
 import { Workbench } from '../code/Workbench.tsx';
 import { api } from '../lib/api.ts';
+import { NameForm } from '../lib/ask.tsx';
 import { useMe } from '../lib/me.tsx';
 import { go } from '../lib/router.ts';
 
@@ -29,12 +30,9 @@ const keep = (files: SourceFile[] | undefined) => {
 export function Editor() {
   const { user } = useMe();
   const [files, setFiles] = useState(draft);
-  const [state, setState] = useState<{ busy?: boolean; error?: string }>({});
+  const [state, setState] = useState<{ asking?: boolean; busy?: boolean; error?: string }>({});
   const change = (next: SourceFile[]) => (setFiles(next), keep(next));
-  const save = async () => {
-    if (!user) return go('/sign-in?next=/editor');
-    const name = prompt('Name of the project')?.trim();
-    if (!name) return;
+  const save = async (name: string) => {
     setState({ busy: true });
     try {
       const { project } = await api.create(name, files);
@@ -50,9 +48,13 @@ export function Editor() {
         <h1>Editor</h1>
         <span className="hint">{user ? 'Not saved as a project yet' : 'Sign in to save it as a project'}</span>
         {state.error && <span className="message bad">{state.error}</span>}
-        <button type="button" className="button" onClick={save} disabled={state.busy}>
-          Save as project
-        </button>
+        {state.asking ? (
+          <NameForm label="Name of the project" onDone={save} onCancel={() => setState({})} />
+        ) : (
+          <button type="button" className="button" onClick={() => (user ? setState({ asking: true }) : go('/sign-in?next=/editor'))} disabled={state.busy}>
+            Save as project
+          </button>
+        )}
       </div>
       <Workbench files={files} onChange={change} />
     </main>
