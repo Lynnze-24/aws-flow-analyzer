@@ -227,6 +227,6 @@ output "site_record" {
 }
 
 output "site_bucket" {
-  description = "Where scripts/publish-site.mjs puts the website."
+  description = "Where the website goes, see ../buildspec.yml."
   value       = aws_s3_bucket.site.id
 }

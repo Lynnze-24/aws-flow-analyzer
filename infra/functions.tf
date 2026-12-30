@@ -3,8 +3,8 @@
 locals {
   functions = toset(["api", "draw", "stop"])
 
-  # (AWS keeps names that start with "aws" for itself)
-  # the GitHub App and the Google client, put there by `npm run setup`; see the README
+  # The GitHub App and the Google client, put there by `npm run setup`; see the README. Not under the name of the
+  # project, because AWS keeps parameter names that start with "aws" for itself.
   secrets = { for s in ["github", "google"] : s => "/flow-analyzer/${s}" }
 
   common_env = {
