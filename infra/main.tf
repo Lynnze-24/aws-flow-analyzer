@@ -39,6 +39,12 @@ provider "aws" {
   region              = "us-east-1"
   profile             = var.aws_profile == "" ? null : var.aws_profile
   allowed_account_ids = [var.account_id]
+  dynamic "assume_role" {
+    for_each = var.website_role == "" ? [] : [var.website_role]
+    content {
+      role_arn = assume_role.value
+    }
+  }
   default_tags {
     tags = { project = local.name }
   }

@@ -13,6 +13,12 @@ variable "aws_profile" {
   default     = "aung-assistant"
 }
 
+variable "website_role" {
+  description = "The role from ../pipeline for the certificate and CloudFront, when applying by hand. Empty in the pipeline."
+  type        = string
+  default     = ""
+}
+
 variable "region" {
   description = "Singapore, next to the assistant."
   type        = string

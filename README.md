@@ -131,7 +131,8 @@ create one: [pipeline/main.tf](pipeline/main.tf) expects it.
 cd pipeline && terraform init && terraform apply
 ```
 
-**2. The app.** The first time is by hand. The bucket's name is what step 1 printed as `state_bucket`.
+**2. The app.** The first time is by hand. The bucket's name is what step 1 printed as `state_bucket`. Its `website_role`
+goes into `infra/terraform.tfvars`: AWS gives no certificate to a sign-in from `aws login`, but it does to this role.
 
 ```bash
 npm ci && npm run build

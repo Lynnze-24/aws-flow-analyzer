@@ -95,6 +95,7 @@ data "aws_cloudfront_response_headers_policy" "security" {
 }
 
 resource "aws_cloudfront_distribution" "this" {
+  provider            = aws.global
   comment             = local.name
   enabled             = true
   is_ipv6_enabled     = true

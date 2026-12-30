@@ -40,6 +40,15 @@ variable "aws_profile" {
   default     = "aung-assistant"
 }
 
+variable "admin_role" {
+  description = "The role of the administrator who applies this by hand. From: aws iam get-role --role-name NAME --query Role.Arn"
+  type        = string
+  validation {
+    condition     = can(regex("^arn:aws:iam::[0-9]{12}:role/[^*?]+$", var.admin_role))
+    error_message = "This is the ARN of one role, without wildcards."
+  }
+}
+
 variable "region" {
   type    = string
   default = "ap-southeast-1"
@@ -345,6 +354,48 @@ resource "aws_iam_role_policy" "build" {
     Version   = "2012-10-17"
     Statement = [for s in each.value : merge({ Effect = "Allow" }, s)]
   })
+}
+
+# ---- For applying ../infra by hand. AWS gives no certificate to someone who signed in with `aws login`, because that
+# sign-in can't pass on the use of the encryption key. This role can. Only the administrator can take it, not the pipeline.
+
+resource "aws_iam_role" "website" {
+  name = "${local.name}-website"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Action    = "sts:AssumeRole"
+      Principal = { AWS = var.admin_role }
+    }]
+  })
+}
+
+resource "aws_iam_role_policy" "website" {
+  name = "certificate-and-cloudfront"
+  role = aws_iam_role.website.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = ["acm:*", "cloudfront:*", "wafv2:*", "pricingplanmanager:*"]
+        Resource = "*"
+      },
+      {
+        # the key only through these two services, never directly
+        Effect    = "Allow"
+        Action    = ["kms:CreateGrant", "kms:DescribeKey", "kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*"]
+        Resource  = "*"
+        Condition = { StringEquals = { "kms:ViaService" = ["acm.us-east-1.amazonaws.com", "cloudfront.amazonaws.com"] } }
+      },
+    ]
+  })
+}
+
+output "website_role" {
+  description = "Put this into ../infra/terraform.tfvars as website_role."
+  value       = aws_iam_role.website.arn
 }
 
 output "state_bucket" {

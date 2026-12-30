@@ -68,6 +68,12 @@ mock_provider "aws" {
   mock_resource "aws_cloudfront_function" {
     defaults = { arn = "arn:aws:cloudfront::111122223333:function/mock" }
   }
+}
+
+mock_provider "aws" {
+  alias           = "global"
+  override_during = plan
+
   mock_resource "aws_cloudfront_distribution" {
     defaults = {
       id          = "MOCK"
@@ -75,12 +81,6 @@ mock_provider "aws" {
       domain_name = "mock.cloudfront.net"
     }
   }
-}
-
-mock_provider "aws" {
-  alias           = "global"
-  override_during = plan
-
   mock_resource "aws_acm_certificate" {
     defaults = { arn = "arn:aws:acm:us-east-1:111122223333:certificate/11111111-2222-3333-4444-555555555555" }
   }

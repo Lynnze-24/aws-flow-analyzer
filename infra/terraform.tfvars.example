@@ -3,5 +3,8 @@
 # from: aws sts get-caller-identity --profile aung-assistant
 account_id = "000000000000"
 
+# from: terraform -chdir=../pipeline output -raw website_role
+website_role = "arn:aws:iam::000000000000:role/aws-flow-analyzer-website"
+
 # spending alerts go here
 notify_email = "you@example.com"
