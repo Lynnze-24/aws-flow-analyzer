@@ -209,9 +209,9 @@ resource "aws_wafv2_web_acl" "site" {
   }
 }
 
+# Not with the role from ../pipeline: AWS looks at the past traffic first, which that role may not read.
 resource "aws_pricingplanmanager_subscription" "free" {
   count         = var.free_plan ? 1 : 0
-  provider      = aws.global
   plan_family   = "CloudFront"
   plan_tier     = "FREE"
   resource_arns = [aws_cloudfront_distribution.this.arn, aws_wafv2_web_acl.site[0].arn]

@@ -379,7 +379,7 @@ resource "aws_iam_role_policy" "website" {
     Statement = [
       {
         Effect   = "Allow"
-        Action   = ["acm:*", "cloudfront:*", "wafv2:*", "pricingplanmanager:*"]
+        Action   = ["acm:*", "cloudfront:*", "wafv2:*"]
         Resource = "*"
       },
       {
