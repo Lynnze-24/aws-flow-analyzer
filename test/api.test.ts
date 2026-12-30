@@ -28,7 +28,7 @@ function world() {
         read({
           rawPath: pathname,
           queryStringParameters: Object.fromEntries(searchParams),
-          headers: { 'x-origin-key': 'origin', 'cloudfront-viewer-address': '203.0.113.9:443', ...(method !== 'GET' && { origin: SITE }), ...headers },
+          headers: { 'x-origin-key': 'origin', 'x-viewer-ip': '203.0.113.9', ...(method !== 'GET' && { origin: SITE }), ...headers },
           cookies: [...cookies].map(([k, v]) => `${k}=${v}`),
           body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
           isBase64Encoded: false,

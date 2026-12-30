@@ -30,7 +30,6 @@ export function read(event: APIGatewayProxyEventV2): Request {
     const at = cookie.indexOf('=');
     if (at > 0) cookies[cookie.slice(0, at)] = cookie.slice(at + 1);
   }
-  const viewer = event.headers['cloudfront-viewer-address'];
   return {
     method: event.requestContext.http.method,
     path: event.rawPath,
@@ -38,7 +37,8 @@ export function read(event: APIGatewayProxyEventV2): Request {
     headers: event.headers,
     cookies,
     raw: Buffer.from(event.body ?? '', event.isBase64Encoded ? 'base64' : 'utf8'),
-    ip: viewer ? viewer.slice(0, viewer.lastIndexOf(':')) : event.requestContext.http.sourceIp,
+    // written by CloudFront, see infra/web.tf
+    ip: event.headers['x-viewer-ip'] ?? event.requestContext.http.sourceIp,
   };
 }
 

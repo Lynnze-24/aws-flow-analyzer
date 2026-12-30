@@ -5,6 +5,15 @@ import { defineConfig, type Plugin } from 'vite';
 
 const lists = fileURLToPath(new URL('../engine/catalog', import.meta.url));
 
+/** What the pages may load. Only in the build: the development server needs more. */
+const RULES = ["default-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "object-src 'none'", "base-uri 'none'", "form-action 'self'"].join('; ');
+
+const contentRules: Plugin = {
+  name: 'content-rules',
+  apply: 'build',
+  transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: RULES }, injectTo: 'head-prepend' }],
+};
+
 /** The provider lists are shared with the API, so they are not in public/. */
 function providerLists(): Plugin {
   let out = '';
@@ -24,7 +33,7 @@ function providerLists(): Plugin {
 
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
-  plugins: [react(), providerLists()],
+  plugins: [react(), providerLists(), contentRules],
   worker: { format: 'es' },
   build: { outDir: fileURLToPath(new URL('../dist/web', import.meta.url)), emptyOutDir: true, target: 'es2023', chunkSizeWarningLimit: 900 },
   server: { port: 5180, proxy: { '/api': 'http://127.0.0.1:5181', '/auth': 'http://127.0.0.1:5181', '/webhooks': 'http://127.0.0.1:5181' } },
