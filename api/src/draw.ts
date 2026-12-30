@@ -63,16 +63,17 @@ class TooLarge extends Error {}
 export async function drawJob(app: App, catalog: Catalog, job: Job, last: boolean): Promise<void> {
   const [pk, sk] = [`project#${job.project}`, `chart#${job.chart}`];
   const project = await app.table.get<ProjectItem>(pk, 'project');
-  if (!project) return; // deleted in the meantime
+  if (!project || !(await app.table.get(pk, sk))) return; // deleted in the meantime
   const finish = async (values: Record<string, unknown>) => {
-    if (!(await app.table.change(pk, sk, values))) return;
+    if (!(await app.table.change(pk, sk, values))) return false;
     const info = await app.table.get<Item & { at: string }>(pk, sk);
     const { pk: _, sk: __, ...latest } = info!;
     const now = await app.table.get<ProjectItem>(pk, 'project');
     // two pushes can be ready in the other order
     if (now && (!now.latest || now.latest.id <= job.chart)) await app.table.change(pk, 'project', { latest });
+    return true;
   };
-  const fail = (problem: string) => finish({ state: 'failed', problem });
+  const fail = async (problem: string) => void (await finish({ state: 'failed', problem }));
   try {
     const { github } = await app.secrets();
     const token = github && job.installation ? await repoToken(app, github, job.installation, job.repo.id) : undefined;
@@ -98,7 +99,9 @@ export async function drawJob(app: App, catalog: Catalog, job: Job, last: boolea
     // deleted while it was drawn: leave nothing behind
     if (!(await app.table.get(pk, 'project'))) return await app.files.remove(`charts/${job.project}/`);
     const count = (what: (f: Chart['flows'][number]) => number) => made.flows.reduce((n, f) => n + what(f), 0);
-    await finish({ state: 'ready', services: new Set(made.flows.flatMap((f) => f.nodes.filter((n) => n.role !== 'outside').map((n) => n.service))).size, resources: count((f) => f.resources.filter((r) => r.mode === 'managed').length) });
+    const there = await finish({ state: 'ready', services: new Set(made.flows.flatMap((f) => f.nodes.filter((n) => n.role !== 'outside').map((n) => n.service))).size, resources: count((f) => f.resources.filter((r) => r.mode === 'managed').length) });
+    // newer charts took its place while it was drawn
+    if (!there) await app.files.remove(chartKey(job.project, job.chart));
     await tidy(app, job.project);
   } catch (error) {
     console.error('draw', job.project, job.chart, (error as Error).message);
