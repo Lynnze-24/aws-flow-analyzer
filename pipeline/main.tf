@@ -115,7 +115,7 @@ resource "aws_ssm_parameter" "setting" {
     account-id   = var.account_id
     notify-email = var.notify_email
   }
-  name  = "/${local.name}/${each.key}"
+  name  = "/flow-analyzer/${each.key}" # AWS keeps names that start with "aws" for itself
   type  = "String"
   value = each.value
 }

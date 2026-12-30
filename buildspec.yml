@@ -10,8 +10,8 @@ env:
     TF_CLI_ARGS: '-no-color'
     TF_VAR_aws_profile: ''
   parameter-store:
-    TF_VAR_account_id: /aws-flow-analyzer/account-id
-    TF_VAR_notify_email: /aws-flow-analyzer/notify-email
+    TF_VAR_account_id: /flow-analyzer/account-id
+    TF_VAR_notify_email: /flow-analyzer/notify-email
 
 phases:
   install:

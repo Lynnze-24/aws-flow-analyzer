@@ -38,7 +38,7 @@ async function store(name, value) {
   const { stdout } = await promisify(execFile)('aws', ['configure', 'export-credentials', '--profile', PROFILE, '--format', 'process']);
   const { AccessKeyId: accessKeyId, SecretAccessKey: secretAccessKey, SessionToken: sessionToken } = JSON.parse(stdout);
   const ssm = new SSMClient({ region: REGION, credentials: { accessKeyId, secretAccessKey, sessionToken } });
-  await ssm.send(new PutParameterCommand({ Name: `/aws-flow-analyzer/${name}`, Type: 'SecureString', Overwrite: true, Value: JSON.stringify(value) }));
+  await ssm.send(new PutParameterCommand({ Name: `/flow-analyzer/${name}`, Type: 'SecureString', Overwrite: true, Value: JSON.stringify(value) }));
 }
 
 async function createdOnGitHub(code) {

@@ -3,8 +3,9 @@
 locals {
   functions = toset(["api", "draw", "stop"])
 
+  # (AWS keeps names that start with "aws" for itself)
   # the GitHub App and the Google client, put there by `npm run setup`; see the README
-  secrets = { for s in ["github", "google"] : s => "/${local.name}/${s}" }
+  secrets = { for s in ["github", "google"] : s => "/flow-analyzer/${s}" }
 
   common_env = {
     SITE             = "https://${var.domain}"
