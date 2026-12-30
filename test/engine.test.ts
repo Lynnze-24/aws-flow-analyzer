@@ -97,6 +97,8 @@ test('the Personal Assistant chart matches its architecture', async () => {
   );
   has(pipeline, 'GitHub Actions -starts-> CodeBuild aung-assistant', 'CodeBuild aung-assistant -reads and writes-> S3 state', 'CodeBuild aung-assistant -deploys with-> CodeDeploy');
   flows.forEach(everythingHasAPlace);
+  // the safety stop, the budgets and the deployments are not part of the main flow
+  assert.deepEqual(infra.nodes.filter((n) => n.support).map((n) => [n.service, n.name].join(' ').trim()).sort(), ['Budgets card', 'Budgets credits', 'Budgets monthly', 'CloudWatch agent', 'CloudWatch api', 'CodeDeploy aung-assistant', 'EventBridge Scheduler credits_end', 'Lambda stop', 'SNS stop']);
   // no phone number is ordered with the default values
   assert.ok(infra.off.includes('aws_connect_phone_number.this'));
   for (const f of flows) assert.deepEqual(f.problems, []);

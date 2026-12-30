@@ -32,6 +32,8 @@ export interface FlowNode {
   icon?: string;
   /** how many of the same kind this box stands for */
   count: number;
+  /** watches, deploys, protects or pays for the rest: not on the way of a request */
+  support?: true;
   frame?: string;
   /** what the code says about it: the resource itself first, then everything that belongs to it */
   parts: Place[];
@@ -141,6 +143,7 @@ class Analyzer {
     this.tidy();
     const frames = this.frames();
     this.people();
+    this.sides();
     return this.result(root, frames);
   }
 
@@ -783,6 +786,24 @@ class Analyzer {
     if (!doors.length) return;
     const users = this.outside('users', 'Users', 'other', 'outside', 'users');
     for (const door of new Set(doors)) this.arrow(users, door, '', '', 'flow', 0);
+  }
+
+  /** Tells what does the work from what looks after it. */
+  private sides() {
+    const edges = [...this.edges.values()];
+    const side = new Set([...this.nodes.values()].filter((n) => rules.SUPPORT.test(n.service) && n.role !== 'outside').map((n) => n.id));
+    // what changes the settings of other services looks after them too
+    for (const e of edges) if (rules.CHANGES.test(e.label)) side.add(e.from);
+    for (let more = true; more; ) {
+      more = false;
+      for (const { id } of this.nodes.values()) {
+        const beside = edges.filter((e) => e.from === id || e.to === id).map((e) => (e.from === id ? e.to : e.from));
+        if (side.has(id) || !beside.length || !beside.every((b) => side.has(b))) continue;
+        side.add(id);
+        more = true;
+      }
+    }
+    for (const id of side) if (this.nodes.has(id)) this.nodes.get(id)!.support = true;
   }
 
   private result(root: string, frames: FlowFrame[]): Flow {

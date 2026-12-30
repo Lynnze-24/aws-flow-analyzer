@@ -116,6 +116,11 @@ export const ENTRANCES = list(`
 /** A name service in front of another entrance. */
 export const NAMES = /^(aws_route53_zone|azurerm_dns_zone|google_dns_managed_zone|cloudflare_zone)$/;
 
+/** Services that look after the others. */
+export const SUPPORT = /^(Budgets|CloudWatch.*|CloudTrail|Config|CodeDeploy|CodeBuild|CodePipeline|CodeCommit|Backup|X-Ray|IAM|KMS|GuardDuty|Security Hub|Inspector|Trusted Advisor|Health|Cost .*|Resource Groups|Service Quotas|Systems Manager|Chatbot|Amazon Q Developer.*|Synthetics|Managed Grafana|Managed Service for Prometheus)$/;
+/** ... and the words on the arrows of others that do. */
+export const CHANGES = /^(changes|deploys (to|with))$/;
+
 /** Attributes that say nothing about the flow. */
 export const QUIET = /^(depends_on|lifecycle|provider|providers|tags|tags_all|labels|annotations|triggers|triggers_replace|replace_triggered_by|timeouts|provisioner|connection|availability_zones?|region|location|project|resource_group_name|source_code_hash|etag|redeployment|count|for_each)$/;
 /** Attributes that hold a policy: read by policy.ts. */
